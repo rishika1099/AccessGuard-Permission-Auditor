@@ -19,6 +19,20 @@ flowchart TD
     N0 --> N5["Compare last activity with reference date"] --> N3
 ```
 
+## How JavaScript works in this app
+
+**Check a Viewer account with extra permissions**
+
+1. The browser runs `audit()` in [main.js](src/main.js). Papa Parse reads the CSV, and JavaScript builds a set of allowed permissions for each role.
+2. For a Viewer allowed only `read`, the filter below keeps `admin` as an excess grant. Separate rules flag conflicting permissions and inactivity.
+3. JavaScript renders the findings and converts the filtered rows back to CSV for download. No account permissions are changed.
+
+From [main.js](src/main.js#L90)
+
+```javascript
+const excess = perms.filter((p) => !allowed.has(p));
+```
+
 ## Using the app
 
 Download the sample to see the schema. List one row per user and separate permissions with vertical bars. Supply a reference date, permitted actions per role and conflicting pairs. The app reports unknown roles, excess grants, conflicts and inactivity. Export respects the filter. Rules are examples and the tool never changes live accounts.
