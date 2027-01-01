@@ -1,0 +1,13 @@
+{
+  "name": "accessguard-permission-auditor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=esm --minify --legal-comments=linked --outfile=docs/app.js",
+    "test": "node --test test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "papaparse": "5.7.2"
+  }
+}
