@@ -10,6 +10,15 @@ Compare a CSV of assigned permissions with role rules and flag inactive accounts
 
 ![AccessGuard sample workflow](preview.png)
 
+## Workflow and architecture
+
+```mermaid
+flowchart TD
+    N0["Assigned permissions CSV"] --> N1["Match users to role rules"] --> N2["Unknown roles and excess grants"] --> N3["Filtered audit report"]
+    N0 --> N4["Check conflicting permissions"] --> N3
+    N0 --> N5["Compare last activity with reference date"] --> N3
+```
+
 ## Using the app
 
 Download the sample to see the schema. List one row per user and separate permissions with vertical bars. Supply a reference date, permitted actions per role and conflicting pairs. The app reports unknown roles, excess grants, conflicts and inactivity. Export respects the filter. Rules are examples and the tool never changes live accounts.
